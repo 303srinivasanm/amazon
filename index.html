@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Amazon – Everything You Need. All in One Place.</title>
+<style>
+  :root {
+    --navy: #101c2b;
+    --card: #2f3131;
+    --orange: #ff9900;
+    --orange-text: #653a00;
+    --peach: #ffdcbd;
+    --light: #f1f1f0;
+    --ink: #1a1c1c;
+    --red: #ba1a1a;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--navy);
+    color: var(--light);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Header ---------- */
+  .header { background: var(--navy); border-bottom: 1px solid rgba(255,255,255,0.06); position: sticky; top: 0; z-index: 10; }
+  .header-top { display: flex; align-items: center; gap: 24px; padding: 12px 24px; max-width: 1280px; margin: 0 auto; }
+  .logo { font-weight: 700; font-size: 22px; color: var(--white); letter-spacing: -0.3px; white-space: nowrap; }
+  .logo span { color: var(--orange); }
+  .search { flex: 1; display: flex; max-width: 672px; height: 40px; }
+  .search input {
+    flex: 1; min-width: 0; border: none; border-radius: 6px 0 0 6px; padding: 0 16px;
+    background: var(--card); color: var(--light); font: inherit; font-size: 14px; outline: none;
+  }
+  .search input::placeholder { color: #9a9c9c; }
+  .search button { width: 56px; border: none; border-radius: 0 6px 6px 0; background: var(--orange); cursor: pointer; font-size: 16px; }
+  .header-links { display: flex; align-items: center; gap: 18px; margin-left: auto; font-size: 14px; white-space: nowrap; }
+  .header-links .cart { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .nav { border-top: 1px solid rgba(255,255,255,0.06); }
+  .nav-inner { display: flex; gap: 8px; overflow-x: auto; max-width: 1280px; margin: 0 auto; padding: 4px 24px; scrollbar-width: none; }
+  .nav-inner a { padding: 6px 8px; font-size: 14px; white-space: nowrap; border-radius: 4px; }
+  .nav-inner a:hover { background: rgba(255,255,255,0.06); }
+
+  /* ---------- Section 1: Hero ---------- */
+  .hero { position: relative; background: linear-gradient(154.48deg, rgb(16,28,43) 0%, rgba(16,28,43,0.95) 50%, rgba(16,28,43,0) 100%), var(--navy); }
+  .hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center; padding: 64px 0; }
+  .hero-copy { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 16px; }
+  .eyebrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .badge { background: var(--orange); color: var(--orange-text); font-weight: 700; font-size: 11px; letter-spacing: 0.55px; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+  .eyebrow-sub { color: var(--peach); font-weight: 600; font-size: 12px; white-space: nowrap; }
+  .hero h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.72px; line-height: 44px; color: var(--white); }
+  .hero-lead { max-width: 672px; font-size: 16px; line-height: 24px; color: var(--light); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 4px; padding: 16px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; border: none; cursor: pointer; font-family: inherit; }
+  .btn-primary { background: var(--orange); color: var(--orange-text); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1); }
+  .btn-secondary { background: #2f3131; color: var(--light); }
+  .btn-primary:hover { filter: brightness(1.05); }
+  .promo-pill { display: flex; align-items: center; gap: 16px; max-width: 576px; margin-top: 16px; padding: 16px; border-radius: 12px; background: rgba(47,49,49,0.8); backdrop-filter: blur(4px); font-size: 14px; line-height: 20px; }
+  .promo-pill strong { color: var(--peach); font-weight: 700; }
+  .hero-visual { grid-column: 8 / span 5; position: relative; border-radius: 12px; overflow: hidden; background: var(--card); min-height: 371px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1); }
+  .hero-visual .ph { position: absolute; inset: 0; background: linear-gradient(135deg, #3b4558 0%, #22283a 100%); }
+  .hero-visual .fade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(16,28,43,0.7), rgba(16,28,43,0) 50%); }
+  .flash {
+    position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 16px; border-radius: 8px;
+    background: rgba(255,255,255,0.95); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+  }
+  .flash small { display: block; color: #8a5100; font-weight: 700; font-size: 11px; letter-spacing: 0.22px; text-transform: uppercase; }
+  .flash strong { color: var(--ink); font-weight: 600; font-size: 16px; }
+  .badge-red { background: var(--red); color: var(--white); font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 24px 0 64px; }
+  .strip-item { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 8px; background: rgba(47,49,49,0.6); font-size: 12px; font-weight: 600; color: var(--light); }
+
+  /* ---------- Shared section headings ---------- */
+  .section { padding: 32px 0 64px; }
+  .eyebrow-label { color: var(--orange); font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
+  .section-head h2 { font-size: 28px; font-weight: 700; color: var(--white); letter-spacing: -0.4px; margin-top: 6px; }
+  .section-head p { color: #c8c9c8; font-size: 14px; margin-top: 8px; }
+  .view-all { color: var(--orange); font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .card { background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.12); }
+  .thumb { background: linear-gradient(135deg, #3b4558, #1f2535); position: relative; }
+  .thumb .tag { position: absolute; top: 8px; left: 8px; background: var(--orange); color: var(--orange-text); font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 4px; }
+  .card h3 { font-size: 16px; font-weight: 600; color: var(--white); }
+  .card p { font-size: 14px; color: #c8c9c8; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .price { font-weight: 700; color: var(--peach); font-size: 18px; }
+  .add-btn { background: var(--orange); color: var(--orange-text); border: none; font-weight: 600; font-size: 12px; padding: 6px 16px; border-radius: 6px; cursor: pointer; font-family: inherit; }
+
+  /* ---------- Section 2: Categories ---------- */
+  .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .cat { background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.12); transition: transform .2s; }
+  .cat:hover { transform: translateY(-3px); }
+  .cat .img { height: 175px; background: linear-gradient(135deg, #3b4558, #1f2535); }
+  .cat .body { padding: 16px; }
+  .cat h3 { font-size: 16px; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+  .cat p { font-size: 14px; color: #c8c9c8; }
+
+  /* ---------- Section 3: Featured ---------- */
+  .prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .prod { background: var(--card); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .prod .thumb { height: 264px; }
+  .prod .info { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .prod .info p { flex: 1; }
+
+  /* ---------- Section 4: Special offers ---------- */
+  .offer { background: var(--card); border-radius: 12px; padding: 32px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.12); }
+  .offer .kicker { display: inline-block; background: var(--orange); color: var(--orange-text); font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 4px; letter-spacing: 0.4px; }
+  .offer h2 { font-size: 30px; color: var(--white); margin: 16px 0 8px; letter-spacing: -0.5px; }
+  .offer .big { font-size: 22px; font-weight: 700; color: var(--orange); margin-bottom: 12px; }
+  .offer p.small { font-size: 12px; color: #9a9c9c; margin-top: 16px; }
+  .coupon-box { background: var(--navy); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .coupon-label { font-size: 11px; font-weight: 700; color: var(--peach); letter-spacing: 0.6px; text-transform: uppercase; }
+  .coupon-row { display: flex; gap: 8px; align-items: center; background: rgba(255,255,255,0.05); border: 1px dashed rgba(255,153,0,0.6); border-radius: 8px; padding: 12px 16px; justify-content: space-between; }
+  .coupon-row code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 18px; color: var(--white); letter-spacing: 2px; }
+  .coupon-row button { background: var(--orange); border: none; border-radius: 6px; padding: 6px 14px; font-weight: 600; font-size: 12px; color: var(--orange-text); cursor: pointer; font-family: inherit; }
+  .coupon-box p { font-size: 13px; color: #c8c9c8; }
+  .coupon-link { color: var(--orange); font-weight: 600; font-size: 14px; }
+
+  /* ---------- Section 5: Best sellers ---------- */
+  .best-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .best { background: var(--card); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .best .thumb { height: 264px; }
+  .best .info { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .best .info p { flex: 1; }
+  .best .foot { display: flex; justify-content: space-between; align-items: center; }
+
+  /* ---------- Section 6: Why choose us ---------- */
+  .why { text-align: center; }
+  .why h2 { font-size: 28px; font-weight: 700; color: var(--white); margin: 6px auto 8px; max-width: 672px; }
+  .why > p { color: #c8c9c8; max-width: 672px; margin: 0 auto; font-size: 14px; }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
+  .why-card { background: var(--card); border-radius: 12px; padding: 24px; text-align: center; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.12); }
+  .why-icon { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,153,0,0.15); display: grid; place-items: center; margin: 0 auto 16px; font-size: 22px; }
+  .why-card h3 { font-size: 16px; color: var(--white); font-weight: 600; margin-bottom: 8px; }
+  .why-card p { font-size: 13px; color: #c8c9c8; }
+
+  /* ---------- Section 7: Reviews ---------- */
+  .reviews-head { text-align: left; margin-bottom: 32px; }
+  .reviews-head h2 { font-size: 28px; color: var(--white); font-weight: 700; margin-top: 6px; }
+  .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .review { background: var(--card); border-radius: 12px; padding: 24px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.12); display: flex; flex-direction: column; gap: 16px; }
+  .stars { color: var(--orange); letter-spacing: 3px; font-size: 16px; }
+  .review blockquote { font-size: 15px; color: var(--light); flex: 1; }
+  .review cite { font-style: normal; font-size: 14px; font-weight: 600; color: var(--peach); }
+
+  /* ---------- Section 8: Newsletter ---------- */
+  .newsletter { background: var(--card); border-radius: 12px; padding: 32px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+  .newsletter h2 { font-size: 24px; color: var(--white); font-weight: 700; margin-bottom: 8px; }
+  .newsletter p { color: #c8c9c8; font-size: 14px; max-width: 570px; }
+  .news-form { width: 448px; max-width: 100%; }
+  .news-row { display: flex; height: 36px; }
+  .news-row input { flex: 1; min-width: 0; border: none; border-radius: 6px 0 0 6px; padding: 0 16px; background: var(--navy); color: var(--light); font: inherit; font-size: 14px; outline: none; }
+  .news-row input::placeholder { color: #8a8c8c; }
+  .news-row button { width: 151px; border: none; border-radius: 0 6px 6px 0; background: var(--orange); color: var(--orange-text); font-weight: 600; font-size: 14px; cursor: pointer; font-family: inherit; }
+  .news-form small { display: block; color: #9a9c9c; font-size: 12px; margin-top: 8px; }
+
+  /* ---------- Section 9: FAQ ---------- */
+  .faq-wrap { max-width: 896px; margin: 0 auto; text-align: center; }
+  .faq-wrap h2 { font-size: 28px; color: var(--white); font-weight: 700; margin: 6px 0 32px; }
+  .faq-list { text-align: left; display: flex; flex-direction: column; gap: 8px; }
+  .faq-item { background: var(--card); border-radius: 10px; padding: 16px; }
+  .faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 15px; color: var(--white); }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "+"; color: var(--orange); font-size: 22px; line-height: 1; }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-item p { margin-top: 12px; font-size: 14px; color: #c8c9c8; }
+
+  /* ---------- Section 10: Contact ---------- */
+  .contact { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+  .contact-form-card { background: var(--card); border-radius: 12px; padding: 32px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.12); }
+  .contact-form-card > p.eyebrow-label { margin-bottom: 6px; }
+  .contact-form-card h2 { font-size: 28px; color: var(--white); font-weight: 700; margin-bottom: 24px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 13px; font-weight: 600; color: var(--light); }
+  .field input { height: 40px; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 0 14px; background: var(--navy); color: var(--light); font: inherit; font-size: 14px; outline: none; }
+  .field input:focus { border-color: var(--orange); }
+  .field input::placeholder { color: #8a8c8c; }
+  .submit-btn { background: var(--orange); color: var(--orange-text); border: none; border-radius: 8px; padding: 14px 24px; font-weight: 600; font-size: 14px; cursor: pointer; font-family: inherit; margin-top: 8px; }
+  .submit-btn:disabled { opacity: .6; cursor: wait; }
+  .form-status { font-size: 14px; margin-top: 12px; min-height: 20px; }
+  .form-status.ok { color: #9be3a6; }
+  .form-status.err { color: #ffb4a8; }
+  .contact-info { background: var(--navy); border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 24px; border: 1px solid rgba(255,255,255,0.06); }
+  .contact-info h3 { font-size: 16px; color: var(--white); font-weight: 600; }
+  .info-row { display: flex; gap: 16px; align-items: flex-start; }
+  .info-row .ico { width: 36px; height: 36px; border-radius: 8px; background: var(--card); display: grid; place-items: center; font-size: 16px; flex-shrink: 0; }
+  .info-row small { display: block; font-size: 12px; color: #9a9c9c; }
+  .info-row span { font-size: 14px; color: var(--light); }
+
+  /* ---------- Footer ---------- */
+  .footer { background: #0b1421; padding-top: 32px; }
+  .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-bottom: 32px; }
+  .footer h4 { font-size: 14px; color: var(--white); margin-bottom: 12px; font-weight: 600; }
+  .footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #c8c9c8; }
+  .footer .tagline { font-size: 14px; color: #c8c9c8; margin-top: 8px; }
+  .footer .brand { font-size: 22px; font-weight: 700; color: var(--white); }
+  .footer .brand span { color: var(--orange); }
+  .socials { display: flex; gap: 16px; font-size: 13px; color: var(--orange); font-weight: 600; }
+  .copy { border-top: 1px solid rgba(255,255,255,0.08); padding: 16px 0; text-align: center; font-size: 12px; color: #8a8c8c; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1024px) {
+    .hero-copy { grid-column: 1 / -1; }
+    .hero-visual { grid-column: 1 / -1; min-height: 300px; }
+    .cat-grid, .prod-grid, .best-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .strip { grid-template-columns: repeat(2, 1fr); }
+    .review-grid { grid-template-columns: 1fr; }
+    .offer { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .container, .header-top, .nav-inner { padding-left: 16px; padding-right: 16px; }
+    .header-top { flex-wrap: wrap; }
+    .search { order: 3; flex-basis: 100%; max-width: none; }
+    .header-links { gap: 12px; }
+    .hero h1 { font-size: 28px; line-height: 36px; }
+    .hero-grid { padding: 40px 0; }
+    .cat-grid, .prod-grid, .best-grid, .why-grid, .strip, .footer-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .news-form { width: 100%; }
+    .section-head h2, .why h2, .reviews-head h2, .faq-wrap h2, .contact-form-card h2 { font-size: 24px; }
+    .btn { width: 100%; justify-content: center; }
+    .cta-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-top">
+    <a class="logo" href="#">AMAZON<span>.</span></a>
+    <form class="search" onsubmit="return false;">
+      <input type="text" placeholder="Search products, brands and categories..." aria-label="Search" />
+      <button type="submit" aria-label="Search">🔍</button>
+    </form>
+    <div class="header-links">
+      <a href="#">Sign In</a>
+      <a class="cart" href="#">🛒 Cart</a>
+    </div>
+  </div>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#featured">Featured</a>
+      <a href="#best-sellers">Best Sellers</a>
+      <a href="#offers">Offers</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- 1. Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="badge">Amazon – Everything You Love, All in One Place</span>
+            <span class="eyebrow-sub">Discover More. Shop Smarter. Live Better.</span>
+          </div>
+          <h1>Your World of Shopping, All in One Place!</h1>
+          <p class="hero-lead">Discover amazing products, unbeatable deals, and everyday essentials—all at your fingertips. From the latest technology and fashion trends to beauty favorites and home essentials, find everything you need with a shopping experience you'll love.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#featured">Shop Now →</a>
+            <a class="btn btn-secondary" href="#categories">Explore Collection</a>
+          </div>
+          <div class="promo-pill">
+            <span>🏷️</span>
+            <span><strong>Big Deals. Bigger Savings. Better Shopping.</strong> Your favorite products are just a click away!</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="ph"></div>
+          <div class="fade"></div>
+          <div class="flash">
+            <div>
+              <small>Flash Deal</small>
+              <strong>Up to 50% Off Tech &amp; Style</strong>
+            </div>
+            <span class="badge-red">LIVE NOW</span>
+          </div>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="strip-item"><span>🚚</span> Fast &amp; Reliable Delivery</div>
+        <div class="strip-item"><span>🔒</span> 100% Secure Shopping Experience</div>
+        <div class="strip-item"><span>📦</span> Millions of Products to Explore</div>
+        <div class="strip-item"><span>🎁</span> Exclusive Deals &amp; Exciting Offers</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Product categories -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow-label">Browse by category</div>
+          <h2>Shop Top Categories</h2>
+          <p>Browse our categories, find what you love, and shop with confidence.</p>
+        </div>
+        <a class="view-all" href="#">View all categories →</a>
+      </div>
+      <div class="cat-grid">
+        <a class="cat" href="#">
+          <div class="img"></div>
+          <div class="body">
+            <h3>Fashion &amp; Clothing</h3>
+            <p>Upgrade your style with trendy outfits, comfortable everyday wear, footwear, and fashion essentials.</p>
+          </div>
+        </a>
+        <a class="cat" href="#">
+          <div class="img"></div>
+          <div class="body">
+            <h3>Electronics &amp; Gadgets</h3>
+            <p>Discover the latest smartphones, laptops, headphones, smart devices, and innovative gadgets.</p>
+          </div>
+        </a>
+        <a class="cat" href="#">
+          <div class="img"></div>
+          <div class="body">
+            <h3>Beauty &amp; Personal Care</h3>
+            <p>Feel confident every day with skincare, makeup, grooming essentials, and beauty favorites.</p>
+          </div>
+        </a>
+        <a class="cat" href="#">
+          <div class="img"></div>
+          <div class="body">
+            <h3>Home &amp; Lifestyle</h3>
+            <p>Make your home more comfortable with stylish furniture, kitchen essentials, décor, and everyday living.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Featured products -->
+  <section class="section" id="featured">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow-label">Featured</div>
+          <h2>Handpicked Favorites Just for You</h2>
+          <p>Explore our featured collection of popular products at exciting prices.</p>
+        </div>
+      </div>
+      <div class="prod-grid">
+        <article class="prod">
+          <div class="thumb"><span class="tag" style="position:absolute;top:8px;left:8px;background:var(--orange);color:var(--orange-text);font-size:11px;font-weight:700;padding:4px 8px;border-radius:4px;">Top Rated</span></div>
+          <div class="info">
+            <h3>Wireless Bluetooth Headphones</h3>
+            <p>Enjoy immersive sound, crystal-clear calls, and comfortable listening wherever life takes you.</p>
+            <div class="card-foot"><span class="price">₹2,499</span><button class="add-btn">Add to Cart</button></div>
+          </div>
+        </article>
+        <article class="prod">
+          <div class="thumb"><span class="tag" style="position:absolute;top:8px;left:8px;background:var(--orange);color:var(--orange-text);font-size:11px;font-weight:700;padding:4px 8px;border-radius:4px;">New</span></div>
+          <div class="info">
+            <h3>Smart Fitness Watch</h3>
+            <p>Track your daily activities, monitor your fitness goals, and stay connected with smart notifications.</p>
+            <div class="card-foot"><span class="price">₹3,999</span><button class="add-btn">Add to Cart</button></div>
+          </div>
+        </article>
+        <article class="prod">
+          <div class="thumb"><span class="tag" style="position:absolute;top:8px;left:8px;background:var(--orange);color:var(--orange-text);font-size:11px;font-weight:700;padding:4px 8px;border-radius:4px;">Trending</span></div>
+          <div class="info">
+            <h3>Premium Casual Sneakers</h3>
+            <p>Step into comfort and style with lightweight sneakers designed for everyday adventures.</p>
+            <div class="card-foot"><span class="price">₹2,199</span><button class="add-btn">Add to Cart</button></div>
+          </div>
+        </article>
+        <article class="prod">
+          <div class="thumb"><span class="tag" style="position:absolute;top:8px;left:8px;background:var(--orange);color:var(--orange-text);font-size:11px;font-weight:700;padding:4px 8px;border-radius:4px;">Bestseller</span></div>
+          <div class="info">
+            <h3>Everyday Skincare Kit</h3>
+            <p>Give your skin the care it deserves with a convenient collection of everyday skincare essentials.</p>
+            <div class="card-foot"><span class="price">₹1,299</span><button class="add-btn">Add to Cart</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Special offers -->
+  <section class="section" id="offers">
+    <div class="container">
+      <div class="offer">
+        <div>
+          <span class="kicker">Limited time</span>
+          <h2>Big Savings Are Waiting for You!</h2>
+          <div class="big">UP TO 50% OFF</div>
+          <p>Your favorite products, now at even better prices! Enjoy incredible savings across selected fashion, electronics, beauty, and lifestyle collections. Don't miss your chance to grab amazing deals.</p>
+          <p class="small">Offer subject to product eligibility, terms, and availability.</p>
+        </div>
+        <div class="coupon-box">
+          <div class="coupon-label">Exclusive coupon code</div>
+          <div class="coupon-row">
+            <code id="couponCode">SAVE50</code>
+            <button type="button" onclick="copyCoupon(this)">Copy</button>
+          </div>
+          <p>Apply the promotional code at checkout to enjoy eligible discounts on selected products.</p>
+          <a class="coupon-link" href="#featured">Shop eligible deals →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Best sellers -->
+  <section class="section" id="best-sellers">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow-label">Top picks</div>
+          <h2>Customer Best Sellers</h2>
+          <p>The products shoppers keep coming back for.</p>
+        </div>
+        <a class="view-all" href="#">View all best sellers →</a>
+      </div>
+      <div class="best-grid">
+        <article class="best">
+          <div class="thumb"><span class="tag" style="position:absolute;top:8px;left:8px;background:var(--orange);color:var(--orange-text);font-size:11px;font-weight:700;padding:4px 8px;border-radius:4px;">#1 Best Seller</span></div>
+          <div class="info">
+            <h3>Smart Wireless Earbuds</h3>
+            <p>Enjoy high-quality audio, convenient wireless connectivity, and a comfortable fit.</p>
+            <div class="foot"><span class="price">₹1,799</span><button class="add-btn">Add to Cart</button></div>
+          </div>
+        </article>
+        <article class="best">
+          <div class="thumb"><span class="tag" style="position:absolute;top:8px;left:8px;background:var(--orange);color:var(--orange-text);font-size:11px;font-weight:700;padding:4px 8px;border-radius:4px;">#2 Best Seller</span></div>
+          <div class="info">
+            <h3>Classic Analog Wristwatch</h3>
+            <p>A timeless accessory that adds sophistication to your everyday style.</p>
+            <div class="foot"><span class="price">₹2,999</span><button class="add-btn">Add to Cart</button></div>
+          </div>
+        </article>
+        <article class="best">
+          <div class="thumb"><span class="tag" style="position:absolute;top:8px;left:8px;background:var(--orange);color:var(--orange-text);font-size:11px;font-weight:700;padding:4px 8px;border-radius:4px;">#3 Best Seller</span></div>
+          <div class="info">
+            <h3>Portable Mini Bluetooth Speaker</h3>
+            <p>Take your music anywhere with compact design and impressive sound.</p>
+            <div class="foot"><span class="price">₹1,499</span><button class="add-btn">Add to Cart</button></div>
+          </div>
+        </article>
+        <article class="best">
+          <div class="thumb"><span class="tag" style="position:absolute;top:8px;left:8px;background:var(--orange);color:var(--orange-text);font-size:11px;font-weight:700;padding:4px 8px;border-radius:4px;">#4 Best Seller</span></div>
+          <div class="info">
+            <h3>Premium Travel Backpack</h3>
+            <p>Stay organized on the go with a stylish backpack featuring practical storage space.</p>
+            <div class="foot"><span class="price">₹1,899</span><button class="add-btn">Add to Cart</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Why choose us -->
+  <section class="section">
+    <div class="container why">
+      <div class="eyebrow-label">Why choose us</div>
+      <h2>Shopping You Can Trust</h2>
+      <p>Everything you need for a smooth, safe, and satisfying shopping experience.</p>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">⭐</div>
+          <h3>Premium Quality</h3>
+          <p>Every product is carefully selected to meet high standards of quality and durability.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🚚</div>
+          <h3>Fast &amp; Reliable Delivery</h3>
+          <p>Get your orders quickly with dependable delivery and real-time tracking updates.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🔒</div>
+          <h3>Secure Payments</h3>
+          <p>Shop with confidence using trusted, encrypted payment options at checkout.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">↩️</div>
+          <h3>Easy Returns</h3>
+          <p>Changed your mind? Our hassle-free return process makes it simple to exchange or return.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Customer reviews -->
+  <section class="section">
+    <div class="container">
+      <div class="reviews-head">
+        <div class="eyebrow-label">Customer reviews</div>
+        <h2>Loved by Shoppers Everywhere!</h2>
+      </div>
+      <div class="review-grid">
+        <figure class="review">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Absolutely love the shopping experience! I found everything I needed in one place. The website is easy to navigate, and ordering was simple and convenient.”</blockquote>
+          <cite>— Priya Sharma</cite>
+        </figure>
+        <figure class="review">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Great variety of products and fantastic deals. I especially love how easy it is to compare products and find what I'm looking for.”</blockquote>
+          <cite>— Rahul Mehta</cite>
+        </figure>
+        <figure class="review">
+          <div class="stars">★★★★★</div>
+          <blockquote>“My shopping experience was smooth from start to finish. I love the product selection and the convenience of shopping from home.”</blockquote>
+          <cite>— Ananya Verma</cite>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Newsletter -->
+  <section class="section">
+    <div class="container">
+      <div class="newsletter">
+        <div>
+          <h2>Get Deals Delivered to Your Inbox</h2>
+          <p>Subscribe for exclusive offers, new arrivals, and shopping tips picked just for you.</p>
+        </div>
+        <form class="news-form" onsubmit="return false;">
+          <div class="news-row">
+            <input type="email" placeholder="Enter your email address" aria-label="Email address" />
+            <button type="submit">Subscribe</button>
+          </div>
+          <small>By subscribing, you agree to receive promotional emails. You can unsubscribe at any time.</small>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <section class="section" id="faq">
+    <div class="container faq-wrap">
+      <div class="eyebrow-label">Help</div>
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How do I place an order?</summary>
+          <p>Browse our categories, select your desired products, click “Add to Cart”, and proceed to our secure checkout to complete your purchase in just a few clicks.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What payment methods do you accept?</summary>
+          <p>We accept major credit and debit cards, UPI, net banking, and popular digital wallets at checkout.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How can I track my order?</summary>
+          <p>Once your order ships, you will receive a tracking link by email and SMS. You can also check order status from your account.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is your return policy?</summary>
+          <p>Most eligible items can be returned within the return window shown on the product page. Items must be unused and in original packaging.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my personal information safe?</summary>
+          <p>Yes. We use industry-standard encryption to protect your data and never sell your personal information.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Contact us -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div style="margin-bottom:32px;">
+        <div class="eyebrow-label">Contact</div>
+        <h2 style="font-size:28px;font-weight:700;color:var(--white);margin-top:6px;">We're Here to Help!</h2>
+      </div>
+      <div class="contact">
+        <div class="contact-form-card">
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Full Name</label>
+                <input id="name" name="name" type="text" placeholder="Your full name" required />
+              </div>
+              <div class="field">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="field full">
+                <label for="phone">Phone Number</label>
+                <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" required />
+              </div>
+            </div>
+            <button class="submit-btn" id="submitBtn" type="submit">Send Message</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+        <aside class="contact-info">
+          <h3>Contact Information</h3>
+          <div class="info-row"><div class="ico">✉️</div><div><small>Email</small><span>support@amazon.in</span></div></div>
+          <div class="info-row"><div class="ico">📞</div><div><small>Phone</small><span>+91 1800 123 4567</span></div></div>
+          <div class="info-row"><div class="ico">🕘</div><div><small>Hours</small><span>Mon – Sat, 9:00 AM – 9:00 PM</span></div></div>
+          <div class="info-row"><div class="ico">📍</div><div><small>Address</small><span>Chennai, Tamil Nadu, India</span></div></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">AMAZON<span>.</span></div>
+        <p class="tagline">Everything You Need. All in One Place.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#best-sellers">Best Sellers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Customer Support</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#">Shipping &amp; Returns</a></li>
+          <li><a href="#">Order Tracking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Information</h4>
+        <ul>
+          <li>Website: www.amazon.in</li>
+        </ul>
+        <h4 style="margin-top:16px;">Follow Us</h4>
+        <div class="socials"><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">X</a></div>
+      </div>
+    </div>
+    <div class="copy">© 2026 AMAZON. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  /* ============================================================
+     CONFIG: paste your deployed Apps Script Web App URL here
+     ============================================================ */
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx8FiTS1cXwgfjRrFzkmEFS5JYT_sMWEqNe0IYkvVXhJ4EV1f06ofb7mj2KIbWKDtKB/exec";
+
+  const form = document.getElementById("contactForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const statusEl = document.getElementById("formStatus");
+
+  function showSuccess() {
+    statusEl.className = "form-status ok";
+    statusEl.textContent = "Thanks! Your details have been received. We'll be in touch soon.";
+    form.reset();
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Send Message";
+  }
+
+  function showError() {
+    statusEl.className = "form-status err";
+    statusEl.textContent = "Something went wrong. Please try again.";
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Send Message";
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+
+    if (!name || !email || !phone) {
+      statusEl.className = "form-status err";
+      statusEl.textContent = "Please fill in name, email, and phone.";
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+    statusEl.className = "form-status";
+    statusEl.textContent = "";
+
+    const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError());
+  });
+
+  function copyCoupon(btn) {
+    const code = document.getElementById("couponCode").textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code).catch(function () {});
+    }
+    btn.textContent = "Copied";
+    setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+  }
+</script>
+</body>
+</html>
